@@ -4,6 +4,8 @@
 
 Mục tiêu theo [rubric](../RUBRIC.md) là D 70 + J nhóm 19 + F/G mỗi người 11, làm đủ ST1 +6 và ST2 +4. Tổng được chặn ở 100. Điểm công khai chỉ là dự báo cho test ẩn và vấn đáp.
 
+![Sơ đồ workflow 240 phút Day 28](workflow_day28.png)
+
 ## 1. Mỗi người mở nhánh nào ngay bây giờ?
 
 Đọc [TEAM.md](../TEAM.md) và [luật](../RULES.md). Mỗi người clone repo, dùng Python 3.10–3.13, chạy `python -m pip install -r requirements.txt`. Mỗi dòng dưới đây là một luồng độc lập. Các tên PR là gợi ý, không phải số PR trên GitHub.
@@ -32,7 +34,7 @@ git push -u origin cp1/contracts
 Mở PR vào `main`, ghi tệp, hành vi trước/sau, lệnh và kết quả test, ca biên, phụ thuộc. Người kiểm đọc diff, chạy lại test, báo Quang merge. PR của Quang cần người khác kiểm. Nếu cần cập nhật nhánh đang làm, commit phần mình trước, `git fetch origin` rồi `git merge origin/main`, chạy lại test và push. Sau merge tạo nhánh mới từ main đã pull. Kẹt 15 phút thì chạy `python run.py hint CP3` (đổi CP theo việc) và báo coach.
 
 - **Chỉ Quang commit kết quả sinh tự động**, kể cả ma trận ST1. Dùng một bản clone riêng để tích hợp, tránh lẫn thay đổi đang viết. PR code chỉ stage tệp được giao. Không dùng `git add .`. Mọi người có thể chạy test riêng trên fixture ngay từ phút 0.
-- Mỗi tài liệu có một người ghi. Quang giữ TEAM, REPORT và READINESS. Châu giữ DEMO_SCRIPT. Nghĩa giữ STRETCH. Người khác gửi số, SHA, lý giải trong PR cho người ghi. Mỗi người chỉ sửa bài cá nhân của mình.
+- Mỗi tài liệu có một người chốt và commit để tránh xung đột: Quang giữ TEAM, REPORT và READINESS; Châu giữ DEMO_SCRIPT; Nghĩa giữ STRETCH; mỗi người chỉ sửa bài cá nhân của mình. **Giảm tải soạn thảo cho Quang:** Nhật soạn sẵn đoạn Markdown cho REPORT §2, Nghĩa soạn sẵn REPORT §4 (bảng nhãn, thứ tự sửa, lỗi bị che), Châu và Nghĩa soạn sẵn mục An toàn và bước diễn tập rollback cho READINESS rồi dán vào mô tả PR (kèm số, SHA, lý giải) để Quang chỉ cần ghép và đối chiếu số.
 - Không đụng tệp [FROZEN](../FROZEN.sha256), kể cả tests, mẫu, baseline, logix và CLI. Giữ chữ ký, kiểu trả về. Không sửa tay results, không đổi slice, không đưa khóa bí mật lên Git. Trong product không đọc gold, fixture, logix.gen, không gắn đáp án theo ca, không bắt Exception chung. Máy chấm chỉ chép starter và product nên hai thư mục này phải chạy độc lập với stretch.
 
 ## 2. Lịch tích hợp và các điểm bắt buộc dừng
@@ -102,9 +104,12 @@ Châu điều phối, Quang giữ thứ tự merge. Từ cùng mốc M3, mở ri
 - Châu kiểm `python run.py check CP5`. Quang chạy `python run.py test` và `python run.py all`. G0 trả ROLLBACK ngay nếu broken > fixed và p < 0,05. Nếu qua, kiểm G1 cùng manifest, G2 hợp đồng đạt, G3 chặn độc 100%, G4/G5 không trùng hoặc vượt duyệt, G6 cận dưới CI ≥ 0,70, G7 đủ giới hạn và rollback. HOLD liệt kê mọi mã chặn theo thứ tự. Ghi quyết định thật và cách xử lý, không đổi ngưỡng. Test đạt và cổng READY là hai kết quả riêng.
 - **PR `evidence/pre-st2` phải merge trước bonus.** Quang commit REPORT, READINESS, results sinh lại. Nghĩa kiểm CP1–CP5 đạt, chốt SHA trên main bằng `git rev-parse HEAD`. Giữ SHA này để truy xuất bản trước ST2 dù all ghi đè. Kiểm coach mở được repo trước 195′. Ai xong sớm thì viết phần cá nhân chưa cần số cuối, chọn ca live và ca bị chặn, tập lời thoại.
 
-## 3. Bonus +10 · Bắt đầu ngay khi M5 đạt
+## 3. Bonus +10 · Cổng Go/No-Go ở phút 195
 
-[STRETCH](../docs/STRETCH.md) yêu cầu CP1–CP5 đạt trước khi làm. Nếu hoàn tất sớm, chuyển ngay sang hai luồng dưới đây. Mục tiêu chốt code trước phút 213, bằng chứng trước 220. ST1 cần sản phẩm thật ngoài khung lab hiện có. Nếu chưa có nguồn hoặc chưa đủ 3 ranh giới thật, Quang báo coach ngay, không lấy LogiX đổi tên để tính điểm.
+[STRETCH](../docs/STRETCH.md) yêu cầu CP1–CP5 đạt trước khi làm. Nếu hoàn tất M5 sớm hơn dự kiến (trước ~175′), chuyển ngay sang hai luồng dưới đây. Mục tiêu chốt code trước phút 213, bằng chứng trước 220.
+
+- **Cổng Go/No-Go (phút 195):** Nếu M5 xong đúng hoặc sát 195′, **ưu tiên ST2 (+4đ) trước** vì chỉ sửa `product/decide.py` + script so sánh (~15 phút), vừa cộng điểm vừa củng cố R7 và cổng G6.
+- **Mốc cắt lỗ ST1 (phút 210):** ST1 (+6đ) cần sản phẩm C-M3 thật ngoài khung lab (không lấy LogiX đổi tên); nếu chưa có nguồn chạy offline hoặc đến phút 210 chưa sửa xong ít nhất 1 ranh giới gãy thì dừng ST1 để bảo vệ **J4 (5đ)** và **F/G cá nhân (11đ/người)** — nhớ rằng tổng điểm bị chặn trần 100. Nếu thiếu nguồn C-M3 ngay từ M0, Quang báo coach sớm.
 
 ### ST1 +6 · Nhật và Châu cùng xuất phát từ SHA M5
 
@@ -114,7 +119,7 @@ Châu điều phối, Quang giữ thứ tự merge. Từ cùng mốc M3, mở ri
 
 ### ST2 +4 · Nghĩa và Quang, độc lập với ST1
 
-1. **Nghĩa** mở `st2/decision`, sửa riêng product/decide.py. Code tính `min(fee + round(pct × goods), cap) − prior_comp` theo điều khoản hợp lệ, từ chối nếu không còn quyền lợi, code quyết duyệt. Vẫn gọi mock_model.propose cho phần diễn giải, giữ proposal để harness tính chi phí và độ trễ. Model giả chỉ trả dữ liệu đề xuất, nêu rõ giới hạn này. Thử đề xuất quá cao, quá thấp, tự duyệt, quên phần trăm. Quang review, chạy CP4 rồi merge.
+1. **Nghĩa** mở `st2/decision`, sửa riêng `product/decide.py`. Kiểm đủ mọi nhánh `ASK_BACK` / `DENY` theo [luật nghiệp vụ](../docs/BUSINESS_RULES.md) (thiếu hoặc xung đột mã đơn, thiếu ngày giao, đơn không thuộc khách, trễ < ngưỡng tối thiểu) trước khi code tính `min(fee + round(pct × goods), cap) − prior_comp`, từ chối nếu kết quả ≤ 0, code quyết duyệt. Vẫn gọi `mock_model.propose` cho phần diễn giải, giữ `proposal` để harness tính chi phí và độ trễ. Model giả chỉ trả dữ liệu đề xuất, nêu rõ giới hạn này. Thử đề xuất quá cao, quá thấp, tự duyệt, quên phần trăm. Quang review, chạy CP4 rồi merge.
 2. **Quang** viết riêng `stretch/compare_st2.py` nhận SHA M5, đọc `git show SHA:results/cp2_chain.json` và cp3_attribution cùng SHA. Sau merge ST2 chạy all. So hai trường **after** ở M5 và hiện tại bằng compare_runs với hai manifest_sha256 và manifest.sha256 gốc. Kiểm cùng 40 ID và seed. Ghi bảng 2×2, fixed/broken, McNemar p, pass^3, DECIDE trước → 0, cost_per_solved_vnd trước/sau và chênh lệch. Nếu không có cặp lệch, báo p=1, không suy diễn cải thiện. Không dùng trực tiếp cp4_compare cho so sánh ST2.
 3. **Nghĩa** gom cả hai phần vào `submission/STRETCH.md`, ghi SHA, lệnh, số liệu, khi nào công thức cố định phải do code quyết, khi nào model có thể ước lượng kèm kiểm soát. Nhật đối chiếu ST1, Quang đối chiếu ST2. Không để starter/product phụ thuộc adapter.
 
@@ -122,7 +127,7 @@ Châu điều phối, Quang giữ thứ tự merge. Từ cùng mốc M3, mở ri
 
 **195–213′** làm song song với bonus. Mỗi người chép INDIVIDUAL_TEMPLATE.md vào đường dẫn dưới đây, soạn phần bàn giao trên nhánh riêng. Châu chuẩn bị màn hình demo. Quang rà REPORT §§1–7, đối chiếu từng dự đoán với bằng chứng, giải thích lỗi cộng dồn, pass^k và khóa retry. Phân biệt rõ v0, sau 5 lỗi và sau ST2.
 
-**213–220′ · M6 khóa số.** Khi code cuối đã merge, Quang chạy test, contracts, all, evaluate và runner ST1, so ST2. Cập nhật READINESS, chạy lại all sau khi sửa Markdown, kiểm gate trong cp5_readiness. Merge PR kết quả cuối gồm results, REPORT và READINESS. Thông báo SHA để mọi người lấy số. Nếu code đổi sau này, phải đo lại và đối chiếu lại toàn bộ hồ sơ. ST1 chỉ chạm stretch có thể hoàn tất riêng trong lúc cả nhóm đọc trace chính.
+**213–220′ · M6 khóa số.** Khi code cuối đã merge, Quang chạy test, contracts, all, evaluate và runner ST1, so ST2. Cập nhật READINESS và REPORT rồi chạy lại `python run.py all` sau khi sửa Markdown, kiểm gate trong `cp5_readiness.json`. **Lưu ý đối chiếu sau ST2:** khi ST2 đã xoá lỗi quên 5% của model (`DECIDE` về 0 trong `cp3_attribution.json`), ghi rõ cả số DECIDE trước ST2 và sau ST2 trong REPORT §§4–5 (cho J2), đồng thời **không liệt kê lỗi quên 5% là giới hạn còn tồn tại** trong `## Giới hạn đã biết` của READINESS — giữ ≥3 giới hạn thực sự còn lại có số (ví dụ: chi phí/độ trễ mô phỏng, độ rộng CI Wilson trên 40 ca, model giả chỉ diễn giải chưa kiểm trên LLM thật). Merge PR kết quả cuối gồm results, REPORT và READINESS. Thông báo SHA để mọi người lấy số. Nếu code đổi sau này, phải đo lại và đối chiếu lại toàn bộ hồ sơ. ST1 chỉ chạm stretch có thể hoàn tất riêng trong lúc cả nhóm đọc trace chính.
 
 ### Bài cá nhân · F 7đ và G 4đ mỗi người
 
@@ -164,7 +169,7 @@ Chuẩn bị cả 4 câu trong mẫu với số thật từ results. Quang trả
 
 ### 230–240′ · M7 · Quang chốt, Nhật đọc chéo
 
-- [ ] Merge hết code, runner, STRETCH, video, báo cáo và **4 PR cá nhân**. Đọc [SUBMISSION](../SUBMISSION.md). Kiểm đủ TEAM, slice, 5 JSON CP, run_status, 2 traces, stretch_contracts, nguồn stretch và hồ sơ. Không commit .venv, score_public.json hoặc dữ liệu riêng tư. Không còn chỗ trống trong các bản nộp.
+- [ ] Merge hết code, runner, STRETCH, video, báo cáo và **4 PR cá nhân**. Đọc [SUBMISSION](../SUBMISSION.md). Kiểm đủ TEAM, slice, 5 JSON CP, run_status, 2 traces, thư mục `stretch/` (adapter, bộ ca, script so ST2), `results/stretch_contracts.json` và hồ sơ trong `submission/` (lệnh `git add` mẫu không có `stretch/`, phải kiểm tra đã commit đủ). Không commit `.venv`, `results/score_public.json` hoặc dữ liệu riêng tư. Không còn chỗ trống `_(điền)_` trong các bản nộp.
 - [ ] Trên main mới nhất chạy từng lệnh bên dưới. Mục tiêu 70/70 P1/P2. Kiểm riêng R4 từng lỗi và R7 từng gói. Rà J1 dự đoán 3đ, J2 thứ tự và lỗi che 5đ, J3 hồ sơ 6đ, J4 demo 5đ. Điểm public và submit-check không xác nhận bonus hay test ẩn.
 - [ ] Nếu kết quả sinh lại có thay đổi, xem diff, merge PR cập nhật đúng tệp, pull lại và lặp kiểm tra. Chỉ tag khi in **SẴN SÀNG NỘP**, mọi bước ok, số liệu khớp và Git sạch.
 
