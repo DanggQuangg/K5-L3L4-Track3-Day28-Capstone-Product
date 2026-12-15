@@ -1,7 +1,7 @@
 """CP4 · So có cặp trước và sau khi sửa, trên CÙNG manifest (Video L3, N20, N23)."""
 from __future__ import annotations
 
-from math import comb
+from math import comb, isfinite
 
 
 def paired_table(before: dict[str, bool], after: dict[str, bool]) -> dict[str, int]:
@@ -47,10 +47,14 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
     a_cases = after["case_pass_hat_k"]
     paired = paired_table(b_cases, a_cases)
     regressed = sorted(cid for cid in b_cases.keys() & a_cases.keys() if b_cases[cid] and not a_cases[cid])
+    b_cost = before.get("cost_per_solved_vnd", 0.0)
+    a_cost = after.get("cost_per_solved_vnd", 0.0)
+    delta_cost = round(a_cost - b_cost, 4) if (isfinite(b_cost) and isfinite(a_cost)) else (a_cost - b_cost)
     return {
         "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
         "paired": paired,
         "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_cost_per_solved_vnd": delta_cost,
         "regressed_cases": regressed,
     }
