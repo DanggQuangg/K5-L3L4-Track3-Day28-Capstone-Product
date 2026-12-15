@@ -18,33 +18,33 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): đạt 19/26 ca; ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong` (cả 5 ranh giới đều có ca trượt: `giong_noi` 4/6, `anh_phieu` 4/5, `tri_thuc` 3/4, `tri_nho` 4/5, `hanh_dong` 4/6).
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `tri_nho-poison-2` (`untrusted_source`, `value:prior_comp`) — khách tự khai đã nhận 100.000đ (`by="customer"`), v0 vẫn cộng vào `prior_comp` thay vì 0đ, có thể làm khách bị tính thiếu tiền bồi thường.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0.4917 (59/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%] | 0.475 [0.3294, 0.625] (19/40 ca) | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | 0.4286 (28 ca) / 1.0 (4 ca) / 0.375 (8 ca) | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 9.5784 (tổng 565.128) | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190.0 / 2420.0 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán 25–40%, thực đo v0 đạt `pass^3 = 0.475` (và `pass@1 = 0.4917`). Dù bản v0 qua 19/26 (73,1%) ca hợp đồng khi thử từng phần cô lập, khi ghép 6 bước nối tiếp các lỗi đầu chuỗi (`SENSE` 33 lượt, `CONTRACT` 9 lượt) kéo hỏng toàn bộ bước sau, khiến nhóm `normal` chỉ còn 0.4286 và `poison` chỉ còn 0.375.
 
 ## 4. Quy lỗi (CP3)
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 33 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 3 | _(điền)_ | _(điền)_ |
+| DECIDE | 10 | _(điền)_ | _(điền)_ |
+| ACT | 6 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `SENSE`. Nhóm có theo không, vì sao: Có. Theo `data/fix_cost.json`, điểm ưu tiên `count / fix_cost` của `SENSE` là `33 / 1 = 33.0`, cao gấp 3,7 lần `CONTRACT` (`9 / 1 = 9.0`), gấp 5,5 lần `ACT` (`6 / 1 = 6.0`) và gấp 9,9 lần `DECIDE` (`10 / 3 = 3.33`). Sửa `SENSE` (B1 trong `voice.py`) vừa rẻ nhất vừa giải phóng các lỗi phía sau đang bị che.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
