@@ -3,9 +3,16 @@
 - Tên nhóm:
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`):
 
-| Họ và tên | MSHV | Vai | Phần việc |
-| --- | --- | --- | --- |
-| | | | |
+**[Mở kế hoạch 240 phút, thứ tự merge và checklist nộp bài](submission/PLAN.md)**
+
+| Họ và tên | MSHV | Vai | MSHV gốc | GitHub | Phần việc |
+| --- | --- | --- | --- | --- | --- |
+| Phạm Đăng Quang | 2202603760 | P2 + P5 | 2A202603760 | DanggQuangg | Trưởng nhóm, đo, so cặp, tích hợp, hồ sơ và tag |
+| Nguyễn Đức Nhật | 2202603812 | P1 | 2A202603812 | NguyenDucNhat3006 | Hợp đồng, B3, trí nhớ, bộ ca ST1 |
+| Hồ Trọng Nghĩa | 2202603729 | P3 | 2A202603729 | Youngboy1609 | Quy lỗi, B2, ST2, kiểm số liệu |
+| Nguyễn Tấn Châu | 2202603846 | P4 | 2A202603846 | Lmeo2h | Điều phối sửa sản phẩm, B1/B4/B5, adapter ST1 và video |
+
+Cột MSHV và tên tệp cá nhân dùng dãy chữ số sau khi bỏ chữ A theo cách đọc của `run.py`. Giữ mã gốc trong tiêu đề bài cá nhân và khi đối chiếu với LMS.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
