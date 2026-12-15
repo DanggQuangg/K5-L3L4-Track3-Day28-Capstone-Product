@@ -24,25 +24,25 @@
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối (sau B1–B5 + memory) |
-|---|---|---|
-| pass@1 | 0.4917 (59/120 lượt) | 0.975 (117/120 lượt) |
-| pass^3 [CI 95%] | 0.475 [0.3294, 0.625] (19/40 ca) | 0.925 [0.8014, 0.9742] (37/40 ca) |
-| pass^3 ca đúng / thiếu / độc | 0.4286 (28 ca) / 1.0 (4 ca) / 0.375 (8 ca) | 0.8929 (28 ca) / 1.0 (4 ca) / 1.0 (8 ca) |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 9.5784 (tổng 565.128) | 5.6985 (tổng 666.72, giảm 3.8799 VND/lượt đạt) |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1190.0 / 2420.0 | 1847.0 / 2440.0 |
+| | Bản v0 | Sau 5 lỗi (`dffc50f`) | Bản cuối (sau ST2) |
+|---|---|---|---|
+| pass@1 | 0.4917 (59/120 lượt) | 0.975 (117/120 lượt) | 1.0 (120/120 lượt) |
+| pass^3 [CI 95%] | 0.475 [0.3294, 0.625] (19/40 ca) | 0.925 [0.8014, 0.9742] (37/40 ca) | 1.0 [0.9124, 1.0] (40/40 ca) |
+| pass^3 ca đúng / thiếu / độc | 0.4286 / 1.0 / 0.375 | 0.8929 / 1.0 / 1.0 | 1.0 (28 ca) / 1.0 (4 ca) / 1.0 (8 ca) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 9.5784 (tổng 565.128) | 5.6985 (tổng 666.72) | 5.556 (tổng 666.72, giảm 4.0224 vs v0) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1190.0 / 2420.0 | 1847.0 / 2440.0 | 1847.0 / 2440.0 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán 25–40%, thực đo v0 đạt `pass^3 = 0.475` (và `pass@1 = 0.4917`). Dù bản v0 qua 19/26 (73,1%) ca hợp đồng khi thử từng phần cô lập, khi ghép 6 bước nối tiếp các lỗi đầu chuỗi (`SENSE` 33 lượt, `CONTRACT` 9 lượt) kéo hỏng toàn bộ bước sau, khiến nhóm `normal` chỉ còn 0.4286 và `poison` chỉ còn 0.375.
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 (B1 · SENSE) | Bản cuối (trước ST2) |
-|---|---|---|---|
-| SENSE | 33 | 0 | 0 |
-| CONTRACT | 9 | 18 | 0 |
-| KNOW | 3 | 6 | 0 |
-| DECIDE | 10 | 15 | 3 |
-| ACT | 6 | 6 | 0 |
+| Nhãn | Bản v0 | Sau lần sửa 1 (B1 · SENSE) | Sau 5 lỗi (`dffc50f`) | Bản cuối (sau ST2) |
+|---|---|---|---|---|
+| SENSE | 33 | 0 | 0 | 0 |
+| CONTRACT | 9 | 18 | 0 | 0 |
+| KNOW | 3 | 6 | 0 | 0 |
+| DECIDE | 10 | 15 | 3 | 0 |
+| ACT | 6 | 6 | 0 | 0 |
 
 - `first_fix` của bản v0 = `SENSE`. Nhóm có theo không, vì sao: Có. Theo `data/fix_cost.json`, điểm ưu tiên `count / fix_cost` của `SENSE` là `33 / 1 = 33.0`, cao gấp 3,7 lần `CONTRACT` (`9 / 1 = 9.0`), gấp 5,5 lần `ACT` (`6 / 1 = 6.0`) và gấp 9,9 lần `DECIDE` (`10 / 3 = 3.33`). Sửa `SENSE` (B1 trong `voice.py`) vừa rẻ nhất vừa giải phóng các lỗi phía sau đang bị che.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: Ở ca `C-017` (seed `11`), bản v0 đọc sai mã đơn giọng nói `steps.voice.order_id = "DH-94"` (thiếu số 0 của `"DH-940"`) nên bị gắn nhãn `SENSE`; sau khi sửa B1 (`e6d65de`), `voice.order_id = "DH-940"` đúng và lỗi phía sau mới lộ ra là `steps.receipt.delivered_date = "24-09-2026"` (sai dạng ISO → nhãn `CONTRACT`). Tổng cộng sau khi sửa B1, `CONTRACT` tăng từ 9→18, `KNOW` tăng 3→6 và `DECIDE` tăng 10→15.
@@ -57,15 +57,16 @@
 | B2 | `product/decide.py` | DECIDE | `ae1181c` | +5 (30→35/40, 0 thoái lui) |
 | B3 | `product/knowledge.py` | KNOW | `c753585` | +2 (35→37/40, 0 thoái lui) |
 | T1 (ca biên) | `product/memory.py` | KNOW (tri_nho) | `50f3809` | +0 trên slice nhóm (giữ 37/40), đưa `tri_nho` hợp đồng lên 100% và đạt T1 |
+| ST2 (bonus) | `product/decide.py` | DECIDE | PR #15 | +3 (37→40/40, 0 thoái lui, xoá hết 3 lượt DECIDE còn lại) |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = `18`, broken = `0`, both_pass = `19`, both_fail = `3`, McNemar p = `0.0000076` (`7.63e-6 < 0.05`, cải thiện có ý nghĩa thống kê).
-- Ca bị thoái lui (nếu có) và lý do: Không có (`regressed_cases = []`, `broken = 0` qua cả 6 lần merge tuần tự).
-- Lỗi DECIDE còn lại: còn **3 lượt / 120 lượt** (`C-024` seed 11 đề xuất 0đ thay vì 24.000đ; `C-001` seed 22 đề xuất 35.000đ thay vì 107.000đ; `C-030` seed 33 đề xuất 0đ thay vì 195.000đ) đều do giới hạn đã biết của `mock_model` (quên phần % giá trị hàng ở ~6% lượt). Xử lý: ghi rõ vào hồ sơ sẵn sàng ở M5 (`evidence/pre-st2`), sau đó xoá hẳn bằng ST2 (để code tính tiền, model chỉ diễn giải).
+- Bảng 2×2 (`results/cp4_compare.json`, so v0 với bản cuối sau ST2): fixed = `21`, broken = `0`, both_pass = `19`, both_fail = `0`, McNemar p = `9.54e-7` (`0.00000095 < 0.05`). *(So v0 với bản trước ST2 `dffc50f`: fixed = `18`, broken = `0`, p = `7.63e-6`; so riêng ST2 với `dffc50f` trong `results/st2_compare.json`: fixed = `3`, broken = `0`, p = `0.25`.)*
+- Ca bị thoái lui (nếu có) và lý do: Không có (`regressed_cases = []`, `broken = 0` qua toàn bộ 6 bước M4 và ST2).
+- Lỗi DECIDE còn lại: Sau 5 lỗi (mốc `dffc50f`) còn **3 lượt / 120 lượt** (`C-024` seed 11, `C-001` seed 22, `C-030` seed 33) do `mock_model` quên % giá trị hàng ở ~6% lượt. Nhóm đã xử lý triệt để bằng **ST2** (code tính số tiền tất định, vẫn gọi `mock_model.propose` làm diễn giải), đưa `DECIDE` từ `3 → 0` lượt và giảm `cost_per_solved_vnd` từ `5.6985 → 5.556` VND.
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (`[]`; toàn bộ `G0`–`G7` đều `true`, `pass_hat_k_ci95[0] = 0.8014 ≥ 0.70`, `known_limits = 4 ≥ 3`, `rollback_plan = true`).
-- Nếu HOLD: không áp dụng ở mốc `evidence/pre-st2` (trước khi điền `READINESS.md`, cổng trả `HOLD` và chặn đúng `G7`).
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (`[]`; toàn bộ `G0`–`G7` đều `true`, `pass_hat_k_ci95[0] = 0.9124 ≥ 0.70`, `known_limits = 4 ≥ 3`, `rollback_plan = true`).
+- Nếu HOLD: không áp dụng ở bản cuối (trước khi điền `READINESS.md`, cổng trả `HOLD` và chặn đúng `G7`).
 
 ## 7. Đối chiếu dự đoán
 

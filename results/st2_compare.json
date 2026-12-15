@@ -1,0 +1,24 @@
+{
+  "pre_st2_sha": "dffc50f",
+  "manifest_sha256": "530365d6fd828fb07ba18aec15fab0284748932a968a179a6626dc3e3f51912b",
+  "same_manifest": true,
+  "n_cases": 40,
+  "k": 3,
+  "pass_hat_k_before": 0.925,
+  "pass_hat_k_after": 1.0,
+  "delta_pass_hat_k": 0.075,
+  "decide_before": 3,
+  "decide_after": 0,
+  "cost_per_solved_vnd_before": 5.6985,
+  "cost_per_solved_vnd_after": 5.556,
+  "delta_cost_per_solved_vnd": -0.1425,
+  "paired": {
+    "both_pass": 37,
+    "both_fail": 0,
+    "fixed": 3,
+    "broken": 0
+  },
+  "mcnemar_p": 0.25,
+  "regressed_cases": [],
+  "note": "Có 3 cặp lệch (fixed=3, broken=0), McNemar p = 0.250000."
+}
